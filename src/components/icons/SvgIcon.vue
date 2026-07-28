@@ -2,7 +2,8 @@
   <i
     v-if="html"
     v-html="html"
-    :class="{ spin }"/>
+    :class="{ spin }"
+  />
 </template>
 
 <script setup>

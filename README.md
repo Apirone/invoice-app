@@ -1,9 +1,16 @@
-
 # Invoice App
 
 [Apirone](https://apirone.com) invoices is a white label solution that can be integrated in any kind of projects.
  
 ![Apirone Invoice example](https://apirone.com/static/invoice.png)
+
+## To refresh Apirone branded icons
+
+Run in root project dir:
+
+```bash
+bash copy_icons.sh
+```
 
 ## Project setup
 
@@ -94,4 +101,4 @@ docker build -t invoice-app ./
 
 ### Run
 
-docker run -it -p 80:80 -d invoice-app
+docker run -it -p 8080:8080 -d invoice-app

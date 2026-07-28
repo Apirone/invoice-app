@@ -8,13 +8,15 @@ const expire = ref(null)
 let interval, expireRes
 
 function tick() {
+  if (status.value.title === 'Expired') {
+    stopCountdown()
+    return
+  }
   const countDownDate = new Date(`${expireRes}+00:00`).getTime()
   const now = new Date().getTime()
   const distance = countDownDate - now
   if (distance < 0) {
-    clearInterval(interval)
-
-    expire.value = null
+    stopCountdown()
 
     if (status.value.title !== 'Success') {
       setStatus('Expired', 'expired')
@@ -42,6 +44,11 @@ function countdown(aExpireRes) {
   if (expire.value) {
     interval = setInterval(tick, 1000)
   }
+}
+
+function stopCountdown() {
+  clearInterval(interval)
+  expire.value = null
 }
 
 export default function() {

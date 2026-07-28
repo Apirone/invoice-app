@@ -1,5 +1,7 @@
 import Decimal from "decimal.js";
 
+Decimal.set({precision: 30})
+
 function validateInput(value) {
   if (value === undefined || value === null || isNaN(value)) {
     throw new Error(`[DecimalError] Invalid input: ${value}`);
@@ -12,14 +14,14 @@ function multiply(...values) {
   return values
     .map(this.validateInput)
     .reduce((acc, val) => new Decimal(acc).times(new Decimal(val)))
-    .toString();
+    .toFixed();
 }
 
 function divide(value1, value2) {
   this.validateInput(value1);
   this.validateInput(value2);
   if (value2 === 0 || value2 === "0") throw new Error("[DecimalError] Division by zero.");
-  return new Decimal(value1).div(new Decimal(value2)).toString();
+  return new Decimal(value1).div(new Decimal(value2)).toFixed();
 }
 
 function add(...values) {
@@ -27,13 +29,13 @@ function add(...values) {
   return values
     .map(this.validateInput)
     .reduce((acc, val) => new Decimal(acc).plus(new Decimal(val)))
-    .toString();
+    .toFixed();
 }
 
 function subtract(value1, value2) {
   this.validateInput(value1);
   this.validateInput(value2);
-  return new Decimal(value1).minus(new Decimal(value2)).toString();
+  return new Decimal(value1).minus(new Decimal(value2)).toFixed();
 }
 
 function toFixed(value, decimals) {
@@ -49,7 +51,7 @@ function round(value, decimals = 0) {
   if (!Number.isInteger(decimals) || decimals < 0) {
     throw new Error("[DecimalError] Decimals must be a non-negative integer.");
   }
-  return new Decimal(value).toDecimalPlaces(decimals, Decimal.ROUND_HALF_UP).toString();
+  return new Decimal(value).toDecimalPlaces(decimals, Decimal.ROUND_HALF_UP).toFixed();
 }
 
 function decimal(value) {

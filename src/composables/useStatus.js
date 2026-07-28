@@ -1,6 +1,10 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const status = ref({ title: 'Loading' })
+
+const statusTitleLowered = computed(() =>
+  status.value.title.toLowerCase()
+)
 
 /**
  * @param {string} title 
@@ -16,6 +20,7 @@ function setStatus(title, description) {
 export default function() {
   return {
     status,
+    statusTitleLowered,
     setStatus,
   }
 }

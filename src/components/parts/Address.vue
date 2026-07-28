@@ -66,8 +66,8 @@ function getShorter(value) {
 </script>
 
 <style lang="scss">
-.dark-theme {
-  .address {
+#invoice-app {
+  &.dark-theme .address {
     border-color: var(--light-blue);
     &__title {
       background-color: var(--dark-primary);
@@ -78,10 +78,8 @@ function getShorter(value) {
       color: var(--grey-e);
     }
   }
-}
 
-.light-theme {
-  .address {
+  &.light-theme .address {
     border-color: var(--light-grey);
     &__title {
       background-color: var(--white);
@@ -92,66 +90,65 @@ function getShorter(value) {
       color: var(--dark-primary);
     }
   }
-}
 
-.address {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  width: 100%;
-  min-height: 4rem;
-  margin: 1rem 0 0;
-  padding: 0 1rem;
-  border: 1px solid;
-  border-radius: 1rem;
-
-  &__link {
+  .address {
+    box-sizing: border-box;
     display: flex;
-    text-decoration: none;
-    transition: 0.2s;
-    word-break: break-word;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
     width: 100%;
+    min-height: 4rem;
+    margin: 1rem 0 0;
+    padding: 0 1rem;
+    border: 1px solid;
+    border-radius: 1rem;
 
-    i {
-      width: 1.1rem;
-      height: 1.1rem;
-      svg {
-        fill: var(--primary);
+    &__link {
+      display: flex;
+      text-decoration: none;
+      transition: 0.2s;
+      word-break: break-word;
+      width: 100%;
+
+      i {
+        width: 1.1rem;
+        height: 1.1rem;
+        svg {
+          fill: var(--primary);
+        }
+      }
+
+      span:first-child {
+        font-size: 12px;
+        margin-right: 8px;
+        margin-top: 5px;
+      }
+
+      span:last-child {
+        width: 100%;
+        margin-left: 8px;
+        text-wrap: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &:hover {
+        opacity: 0.6;
       }
     }
 
-    span:first-child {
-      font-size: 12px;
-      margin-right: 8px;
-      margin-top: 5px;
+    p {
+      max-width: 93%;
     }
 
-    span:last-child {
-      width: 100%;
-      margin-left: 8px;
-      text-wrap: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    &__title {
+      position: absolute;
+      top: -.95rem;
+      left: .7rem;
+      padding: .3rem;
+      font-size: .8rem;
     }
-
-    &:hover {
-      opacity: 0.6;
-    }
-  }
-
-  & p {
-    max-width: 93%;
-  }
-
-  &__title {
-    position: absolute;
-    top: -.95rem;
-    left: .7rem;
-    padding: .3rem;
-    font-size: .8rem;
   }
 }
-
 </style>

@@ -1,6 +1,10 @@
 <template>
   <div
-    :class="['qr__wrapper', {'qr__only': qrOnly}, {'qr__wrapper-success' : status.title === 'Success'}]"
+    class="qr__wrapper"
+    :class="{
+      'qr__only': qrOnly,
+      'qr__wrapper-success' : status.title === 'Success',
+    }"
   >
     <div class="skeleton__box">
       <figure
@@ -80,133 +84,131 @@ const transformCurrency = computed(() => {
 </script>
 
 <style lang="scss">
-.dark-theme {
-  .invoice-expired {
-    .qr__wrapper {
-      background-color: initial !important;
-    }
-  }
-
-  .qr {
-    &__wrapper {
-      background-color: var(--grey-e) ;
-    }
-    &__expired svg {
-      fill: var(--grey-e);
-    }
-  }
-}
-
-.light-theme {
-  .qr {
-    &__wrapper {
-      background-color: var(--white);
-    }
-    &__expired svg {
-      fill: var(--dark-primary);
-    }
-  }
-}
-
-.qr {
-  display: inline-block;
-  font-size: 0;
-  margin: 0;
-  position: relative;
-
-  &__only {
-    min-width: auto !important;
-    width: 10rem;
-  }
-
-  &__wrapper {
-    min-width: 10rem;
-    height: 10rem;
-    border: .0625rem solid var(--light-grey);
-    padding: 1rem;
-    border-radius: 1rem;
-    overflow: hidden;
-    align-self: center;
-    font-size: 110px;
-    &-success {
-      background-color: initial !important;
+#invoice-app {
+  &.dark-theme {
+    .invoice-expired {
+      .qr__wrapper {
+        background-color: initial !important;
+      }
     }
 
-    & > div {
-      width: 100%;
-      height: 100%;
-    }
-
-    & img {
-      width: 100%;
-      height: 100%;
-    }
-
-    & canvas {
-      max-width: 100%;
-    }
-  }
-
-  &__image {
-    svg {
-      background-color: var(--white);
-      border: 0.25rem solid var(--white);
-      border-radius: 50%;
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.25);
-      height: 15% !important;
-      left: 50%;
-      overflow: hidden;
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 15% !important;
-    }
-    &-network {
-      svg {
-        position: absolute;
-        top: 57%;
-        left: 58%;
-        transform: translate(-50%, -50%);
-        width: 11% !important;
-        background-color: var(--white);
-        border: 2px solid var(--white);
-        border-radius: 50%;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.25);
-        height: 11% !important;
-        overflow: hidden;
+    .qr {
+      &__wrapper {
+        background-color: var(--grey-e) ;
+      }
+      &__expired svg {
+        fill: var(--grey-e);
       }
     }
   }
 
-  &__success, &__expired {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-  }
-
-  &__success i,
-  &__success i>svg {
-    width: 7rem;
-    height: 7rem;
-    svg, path {
-      fill: var(--success);
+  &.light-theme .qr {
+    &__wrapper {
+      background-color: var(--white);
     }
-  }
-
-  &__expired i {
-    width: 7rem;
-    height: 7rem;
-    svg {
+    &__expired svg {
       fill: var(--dark-primary);
     }
   }
-}
 
-@media (max-width: 540px) {
   .qr {
+    display: inline-block;
+    font-size: 0;
+    margin: 0;
+    position: relative;
+
+    &__only {
+      min-width: auto !important;
+      width: 10rem;
+    }
+
     &__wrapper {
+      min-width: 10rem;
+      height: 10rem;
+      border: .0625rem solid var(--light-grey);
+      padding: 1rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      align-self: center;
+      font-size: 110px;
+      &-success {
+        background-color: initial !important;
+      }
+
+      & > div {
+        width: 100%;
+        height: 100%;
+      }
+
+      & img {
+        width: 100%;
+        height: 100%;
+      }
+
+      & canvas {
+        max-width: 100%;
+      }
+    }
+
+    &__image {
+      svg {
+        background-color: var(--white);
+        border: 0.25rem solid var(--white);
+        border-radius: 50%;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.25);
+        height: 15% !important;
+        left: 50%;
+        overflow: hidden;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 15% !important;
+      }
+      &-network {
+        svg {
+          position: absolute;
+          top: 57%;
+          left: 58%;
+          transform: translate(-50%, -50%);
+          width: 11% !important;
+          background-color: var(--white);
+          border: 2px solid var(--white);
+          border-radius: 50%;
+          box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.25);
+          height: 11% !important;
+          overflow: hidden;
+        }
+      }
+    }
+
+    &__success, &__expired {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    &__success i,
+    &__success i>svg {
+      width: 7rem;
+      height: 7rem;
+      svg, path {
+        fill: var(--success);
+      }
+    }
+
+    &__expired i {
+      width: 7rem;
+      height: 7rem;
+      svg {
+        fill: var(--dark-primary);
+      }
+    }
+  }
+
+  @media (max-width: 540px) {
+    .qr__wrapper {
       margin-top: 1rem;
       width: 10rem;
       min-width: auto;

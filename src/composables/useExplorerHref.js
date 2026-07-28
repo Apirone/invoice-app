@@ -6,10 +6,7 @@
  * @returns 
  */
 function getExplorerHref(currency, type, value, abbr = '') {
-  let explorer = 'blockchair.com'
-  let currencyValue = currency
-
-  if (!currency) {
+  if (!(currency && type && value && abbr)) {
       return
   }
   if (currency) {
@@ -19,44 +16,65 @@ function getExplorerHref(currency, type, value, abbr = '') {
     abbr = abbr.toLowerCase()
   }
 
+  let explorer = 'blockchair.com'
+
   const isTron = currency.includes('tron') || currency.includes('trc20')
-  const isTronTestnet = currency.includes('testnet') || abbr.includes('ttrx')
   if (isTron) {
-    explorer = isTronTestnet ? 'shasta.tronscan.org' : 'tronscan.org'
-    currencyValue = '#'
+    const isTestnet = currency.includes('testnet') || abbr.includes('ttrx')
+    explorer = (isTestnet ? 'shasta.' : '') + 'tronscan.org'
+    currency = '#'
   }
 
   const isEth = abbr.includes('eth')
-  const isTestEth = abbr.includes('teth')
   if (isEth) {
-    explorer = isTestEth ? 'sepolia.etherscan.io' : 'etherscan.io'
-    currencyValue = ''
+    const isTestnet = abbr.includes('teth')
+    explorer = (isTestnet ? 'sepolia.' : '') + 'etherscan.io'
+  }
+
+  const isTon = abbr.includes('ton') || abbr.includes('gram')
+  if (isTon) {
+    const isTestnet = abbr.includes('tton') || abbr.includes('tgram')
+    explorer = (isTestnet ? 'testnet.' : '') + 'tonscan.org'
   }
 
   const isBnb = abbr.includes('bnb')
-  const isTestBnb = abbr.includes('tbnb')
   if (isBnb) {
-    explorer = isTestBnb ? 'testnet.bscscan.com' : 'bscscan.com'
-    currencyValue = ''
+    const isTestnet = abbr.includes('tbnb')
+    explorer = (isTestnet ? 'testnet.' : '') + 'bscscan.com'
   }
 
   const isBtc = abbr === 'btc'
   if (isBtc) {
     explorer = 'explorer.apirone.com'
-    currencyValue = ''
-  } else {
-    const isTestBtc = abbr.includes('tbtc')
-    if (isTestBtc) {
-      currencyValue = 'bitcoin/testnet'
+  }
+  else {
+    const isTestnet = abbr.includes('tbtc')
+    if (isTestnet) {
+      currency = 'bitcoin/testnet'
     }
   }
 
-  if (type === 'transaction' && (isEth || isBtc || isBnb)) {
+  if (isEth || isTon || isBnb || isBtc) {
+    currency = ''
+  }
+  else {
+    currency = currency
+      .replaceAll(' ', '-')
+      .replaceAll('(', '/')
+      .replaceAll(')', '')
+  }
+
+  if (type === 'transaction' && (isEth || isTon || isBnb || isBtc)) {
     type = 'tx'
   }
 
-  const pathParts = [currencyValue, type, value].filter(Boolean).join('/')
-  return `https://${explorer}/${pathParts}?from=apirone`
+  const pathParts = [currency, type, value].filter(Boolean).join('/')
+
+  const source = explorer == 'explorer.apirone.com' ? ''
+    : explorer == 'blockchair.com' ? '?from=apirone'
+    : '?utm_source=apirone'
+
+  return `https://${explorer}/${pathParts}${source}`
 }
 
 export default function() {

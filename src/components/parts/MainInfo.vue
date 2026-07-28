@@ -43,7 +43,7 @@ import CopyButton from '@/components/buttons/Copy.vue'
 import useStatus from '@/composables/useStatus'
 const { status } = useStatus()
 
-const props = defineProps({
+defineProps({
   userData: {
     default: {}
   },
@@ -60,91 +60,92 @@ const props = defineProps({
 </script>
 
 <style lang="scss">
-.dark-theme {
-  .loading {
+#invoice-app {
+  &.dark-theme {
+    .loading {
+      .info {
+        &__date {
+          opacity: 1;
+        }
+      }
+    }
+
     .info {
-      &__date {
-        opacity: 1;
-      }
-    }
-  }
-
-  .info {
-    h1 {
-      color: var(--light-blue);
-      small {
-        color: var(--grey-e);
-      }
-    }
-    &__amount {
-      .amount {
+      h1 {
         color: var(--light-blue);
+        small {
+          color: var(--grey-e);
+        }
+      }
+      &__amount {
+        .amount {
+          color: var(--light-blue);
+        }
+      }
+
+      &__date {
+        opacity: 0.7;
       }
     }
-
-    &__date {
-      opacity: 0.7;
-    }
   }
-}
 
-.light-theme {
+  &.light-theme .info__date {
+    color: var(--grey);
+  }
+
   .info {
-    &__date {
-      color: var(--grey);
-    }
-  }
-}
-
-.info {
-  margin-left: 2rem;
-  flex-grow: 1;
-  width: 100%;
-
-  &__title {
-      font-size: 26px;
-      line-height: 1.3;
-      margin-bottom: 8px !important;
-  }
-
-  &__date {
-    margin: 0;
-  }
-
-  &__amount {
-    display: flex;
-    flex-wrap: wrap;
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0;
-  }
-
-  &__amount small {
+    margin-left: 2rem;
+    flex-grow: 1;
     width: 100%;
-    margin-bottom: .5rem;
-    opacity: .7;
-  }
 
-  &__merchant {
-    margin-top: 0;
-  }
+    &__title {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 8px !important;
+    }
 
-  & h1 {
-    margin: 0;
+    &__date {
+      margin: 0;
+    }
+
+    &__amount {
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0;
+      margin-block-start: 1em;
+    }
+
+    &__amount small {
+      width: 100%;
+      margin-bottom: .5rem;
+      opacity: .7;
+    }
+
+    &__merchant {
+      margin-block-start: 0;
+      margin-block-end: 1em;
+    }
+
+    & h1 {
+      font-size: 2rem;
+      margin: 0;
       word-break: break-word;
+      color: inherit;
+    }
+
+    & h1 small {
+      font-size: 50%;
+      opacity: .6;
+    }
   }
 
-  & h1 small {
-    font-size: 50%;
-    opacity: .6;
+  @media (max-width: 540px) {
+    .info {
+      order: -1;
+      margin-left: 0;
+    }
   }
 }
-
-@media (max-width: 540px) {
-  .info {
-    order: -1;
-    margin-left: 0;
-  }
-}
-
 </style>
