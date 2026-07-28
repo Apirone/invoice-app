@@ -1,22 +1,24 @@
 <template>
   <span v-if="amount">
-    <span v-if="splitNumberParts(trimDecimalZeros(amount)).integer">{{ splitNumberParts(trimDecimalZeros(amount)).integer }}.</span>
-    <span v-if="splitNumberParts(trimDecimalZeros(amount)).decimal" style="font-size: 14px;">{{ splitNumberParts(trimDecimalZeros(amount)).decimal }}</span>
-    <span v-if="splitNumberParts(trimDecimalZeros(amount)).currency" style="margin-left: 6px;">{{ splitNumberParts(trimDecimalZeros(amount)).currency }}</span>
+    <span v-if="amountTrimmedAndSplitted.integer">{{ amountTrimmedAndSplitted.integer }}.</span>
+    <span v-if="amountTrimmedAndSplitted.decimal" style="font-size: 14px;">{{ amountTrimmedAndSplitted.decimal }}</span>
+    <span v-if="amountTrimmedAndSplitted.currency" style="margin-left: 6px;">{{ amountTrimmedAndSplitted.currency }}</span>
   </span>
 </template>
 
 <script setup>
+import { computed } from "vue"
+
 import splitNumberParts from "@/utils/splitNumberParts"
 import trimDecimalZeros from "@/utils/trimDecimalZeros"
 
-defineOptions({
-  name: "Amount",
-})
-
-defineProps({
+const props = defineProps({
   amount: {
     default: 0
   },
 })
+
+const amountTrimmedAndSplitted = computed(() =>
+  splitNumberParts(trimDecimalZeros(props.amount))
+)
 </script>

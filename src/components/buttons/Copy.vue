@@ -3,7 +3,10 @@
     class="btn__copy hovered"
     @click="copy()"
   >
-    <SvgIcon :name="success ? 'copy_success' : 'copy'" :class="{'icon_copy-success': success}"/>
+    <SvgIcon
+      :name="'copy' + (success ? '_success' : '')"
+      :class="{ 'icon_copy-success': success }"
+    />
   </button>
 </template>
 
@@ -34,7 +37,7 @@ function copy() {
 </script>
 
 <style lang="scss">
-.btn__copy {
+#invoice-app .btn__copy {
   appearance: none;
   -webkit-appearance: none;
   outline: none;
@@ -46,6 +49,7 @@ function copy() {
   padding: 0;
   cursor: copy;
   transition: .3s;
+  line-height: 0;
 
   i {
     width: 1rem;

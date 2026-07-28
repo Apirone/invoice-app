@@ -14,7 +14,7 @@
 <script setup>
 import SvgIcon from '@/components/icons/SvgIcon.vue'
 
-const props = defineProps({
+defineProps({
   status: {
     default: null
   }

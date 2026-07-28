@@ -1,7 +1,12 @@
 <template>
   <button
     :disabled="disabled"
-    :class="['btn', 'hovered', {'btn_filled': filled, 'btn_loading': loading}]">
+    class="btn hovered"
+    :class="{
+      'btn_filled': filled,
+      'btn_loading': loading,
+    }"
+  >
     <span class="btn__text" v-if="text">{{ text }}</span>
     <span class="btn__icon">
       <slot></slot>
@@ -27,7 +32,7 @@ defineProps ({
 </script>
 
 <style lang="scss">
-.btn {
+#invoice-app .btn {
   display: flex;
   align-items: center;
   position: relative;
@@ -80,7 +85,6 @@ defineProps ({
     display: inline-block;
     width: 1.25rem;
     height: 1.25rem;
-    font-size: 18px;
   }
 }
 </style>

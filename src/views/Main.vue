@@ -1,10 +1,12 @@
 <template>
   <div
+    class="invoice"
     :class="[
-      'invoice',
-      { loading },
-      { 'invoice-expired': status.title === 'Expired' },
-      { 'invoice__qr-only': qrOnly },
+      {
+        loading,
+        'invoice__qr-only': qrOnly,
+      },
+      `invoice-${statusTitleLowered}`,
     ]"
   >
     <div v-if="!isNotFound" class="invoice__body">
@@ -32,7 +34,7 @@
         </div>
         <p
           v-if="linkbackCounter && !embed"
-          class="countdown"
+          class="linkback countdown"
           style="text-align: center;"
         >
           {{ t("getBack.part1") }} {{ linkbackCounter }} {{ t("getBack.part2") }}
@@ -63,7 +65,11 @@
         <Footer :embed="embed" :logo="logo"/>
       </div>
       <div v-else
-           :class="['status', 'status__qr-only', { skeleton__box: status.title !== 'Warning' }, `${status.title.toLowerCase()}`]"
+        class="status status__qr-only"
+        :class="[
+          { skeleton__box: status.title !== 'Warning' },
+          `${statusTitleLowered}`,
+        ]"
       >
         <p>
           <StatusIcons :status="status.title"/>
@@ -98,7 +104,7 @@ import useCountdown from '@/composables/useCountdown'
 const { expire, countdown } = useCountdown()
 
 import useStatus from '@/composables/useStatus'
-const { status, setStatus } = useStatus()
+const { status, statusTitleLowered, setStatus } = useStatus()
 
 import ItemsTable from '@/components/parts/ItemsTable.vue'
 import QrCodeComponent from '@/components/parts/QrCodeComponent.vue'
@@ -124,21 +130,29 @@ const factor = ref(null)
 const remainsToPay = ref(false)
 const checkRepeat = ref(false)
 
-let expirationConfirmed
+const SUCCESS_INVOICE_STATUSES = ['paid', 'overpaid', 'completed']
+const STOP_INVOICE_STATUSES = ['completed', 'expired']
 
 onMounted(() => {
+  const rootEl = document.getElementById('invoice-app')
+
   const isDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
   if (isDarkTheme) {
-    document.body.classList.add('dark-theme')
-    document.body.classList.remove('light-theme')
+    rootEl.classList.add('dark-theme')
+    rootEl.classList.remove('light-theme')
   } else {
-    document.body.classList.add('light-theme')
-    document.body.classList.remove('dark-theme')
+    rootEl.classList.add('light-theme')
+    rootEl.classList.remove('dark-theme')
   }
   const urlParams = new URLSearchParams(window.location.search)
 
   const embedToPage = getEnv('EMBED');
   embed.value = embedToPage === true || urlParams.get('embed') === 'true'
+
+  if (!embed.value) {
+    document.body.style.margin = 0
+    rootEl.style.minHeight = '100vh'
+  }
 
   const displayLogo = getEnv('LOGO');
   logo.value = ['boolean','string'].includes(typeof displayLogo) ? displayLogo : !embed.value
@@ -179,17 +193,25 @@ async function repeat() {
   }
   const updateInterval = setInterval(async () => {
     checkRepeat.value = await getData()
-    if (!checkRepeat.value && (status.value.title !== 'Expired' || expirationConfirmed)) {
+    if (!checkRepeat.value) {
       clearInterval(updateInterval)
     }
   }, 5000)
+}
+
+function setDocumentTitle() {
+  if (embed.value) {
+    return
+  }
+  const merchant = userData.value.merchant
+  document.title = `${t('title')} - ${merchant ? merchant + ' - ' : ''}${data.value.invoice}`
 }
 
 /**
  * @returns {Promise<boolean>} repeat get update next time
  */
 async function getData() {
-  if (status.value.title !== 'Expired' || !expirationConfirmed) {
+  if (status.value.title !== 'Expired') {
     await getInvoiceById(id.value)
       .then(responseData => {
         remainsToPay.value = false
@@ -203,7 +225,7 @@ async function getData() {
             if (amount && responseStatus === 'partpaid') {
               responseData?.history.forEach(historyItem => {
                 if (historyItem.status === 'partpaid') {
-                  amount = amount - historyItem.amount
+                  amount = bigInt.subtract(amount, historyItem.amount)
                   remainsToPay.value = true
                 }
               })
@@ -227,7 +249,7 @@ async function getData() {
             })
           }
         })
-        if (responseStatus === 'paid' || responseStatus === 'overpaid' || responseStatus === 'completed') {
+        if (SUCCESS_INVOICE_STATUSES.includes(responseStatus)) {
           setStatus('Success', 'paymentAccepted')
 
           if (responseData.linkback && !loading.value) {
@@ -245,7 +267,6 @@ async function getData() {
         }
         else if (responseStatus === 'expired') {
           setStatus('Expired', 'expired')
-          expirationConfirmed = true
         }
         else if (status.value.title !== 'Expired') {
           setStatus('Refresh', 'waitingForPayment')
@@ -267,22 +288,20 @@ async function getData() {
         loading.value = false
       })
       .catch(() => {
-        const notLoading = !loading.value
-        loading.value = false
-        if (notLoading) {
-          return
+        if (loading.value) {
+          loading.value = false
+          isNotFound.value = true
+          setStatus('Warning', 'invoiceNotFound')
         }
-        isNotFound.value = true
-        setStatus('Warning', 'invoiceNotFound')
       })
 
-    if (data.value.status === 'created' || data.value.status === 'partpaid') {
-      document.title = `Invoice - ${userData.value.merchant ? userData.value.merchant : ''} ${data.value.invoice}`
+      if (!STOP_INVOICE_STATUSES.includes(data.value.status)) {
+      setDocumentTitle()
       checkRepeat.value = true
       return true
     }
   }
-  document.title = `Invoice - ${userData.value.merchant ? userData.value.merchant : ''} ${data.value.invoice}`
+  setDocumentTitle()
   return false
 }
 </script>
@@ -291,8 +310,8 @@ async function getData() {
 @use "@/assets/scss/keyframes";
 @use "@/assets/scss/loading";
 
-.dark-theme {
-  .invoice {
+#invoice-app {
+  &.dark-theme .invoice {
     &.loading {
       opacity: 0.6;
     }
@@ -319,10 +338,8 @@ async function getData() {
       }
     }
   }
-}
 
-.light-theme {
-  .invoice {
+  &.light-theme .invoice {
     &-expired {
       opacity: .6;
     }
@@ -348,70 +365,77 @@ async function getData() {
       }
     }
   }
-}
 
-.invoice {
-  width: 95%;
-  max-width: 35rem;
-  padding: 2rem 0;
+  .invoice {
+    width: 95%;
+    max-width: 35rem;
+    padding: 2rem 0;
 
-  &.invoice__qr-only {
-    width: auto;
-  }
+    &.invoice__qr-only {
+      width: auto;
+    }
 
-  &__body {
-    margin-top: 1rem;
-  }
+    &__body {
+      margin-top: 1rem;
 
-  &__not-found {
-    &-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-
-      & p {
-        font-size: 32px;
-        font-weight: 700;
+      p.linkback {
+        margin-block-start: 1em;
+        margin-block-end: 1em;
       }
-      & i {
-        & svg {
-          width: 54px;
-          height: 54px;
+    }
+
+    &__not-found {
+      &-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        p {
+          font-size: 32px;
+          margin-block-start: 1em;
+          margin-block-end: 1em;
+          font-weight: 700;
+        }
+        i {
+          svg {
+            width: 54px;
+            height: 54px;
+          }
         }
       }
     }
-  }
 
-  &__info {
-    display: flex;
-  }
-
-  &__qr-only {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  &__qr-only .qr__wrapper {
-    margin: 0 auto 1rem;
-  }
-
-  &__note {
-    margin: 0 auto 2rem;
-    width: 70%;
-    font-weight: 500;
-  }
-}
-
-@media screen and (max-width: 540px) {
-  .invoice {
     &__info {
+      display: flex;
+    }
+
+    &__qr-only {
+      display: flex;
       flex-direction: column;
+      align-items: center;
+    }
+
+    &__qr-only .qr__wrapper {
+      margin: 0 auto 1rem;
     }
 
     &__note {
-      width: 90%;
+      margin: 0 auto 2rem;
+      width: 70%;
+      font-weight: 500;
+    }
+  }
+
+  @media screen and (max-width: 540px) {
+    .invoice {
+      &__info {
+        flex-direction: column;
+      }
+
+      &__note {
+        width: 90%;
+      }
     }
   }
 }

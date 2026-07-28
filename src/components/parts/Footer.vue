@@ -24,7 +24,7 @@
 <script setup>
 import SvgIcon from '@/components/icons/SvgIcon.vue'
 
-const props = defineProps({
+defineProps({
   embed: {
     type: Boolean,
     default: false,
@@ -37,10 +37,12 @@ const props = defineProps({
 </script>
 
 <style lang="scss">
-footer {
+#invoice-app footer {
   color: var(--grey);
 
   & p {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
     text-align: center;
   }
 

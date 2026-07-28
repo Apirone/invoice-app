@@ -1,11 +1,16 @@
 <template>
   <div class="status-data__wrapper">
     <div
-      :class="['status-data', { historyFlag }]"
+      class="status-data"
+      :class="{ historyFlag }"
       ref="statusData"
     >
       <div
-        :class="['status', { skeleton__box: status.title !== 'Warning' }, `${status.title.toLowerCase()}`]"
+        class="status"
+        :class="[
+          { skeleton__box: status.title !== 'Warning' },
+          `${status.title.toLowerCase()}`
+        ]"
         ref="status"
       >
         <div class="status__icon">
@@ -154,69 +159,67 @@ function toggleHistory(newStatus = 0) {
 @use "@/assets/scss/status";
 @use "@/assets/scss/history";
 
-.dark-theme {
+#invoice-app {
+  &.dark-theme .status-data .toggler {
+    border-color: var(--light-blue) !important;
+    background-color: initial !important;
+    svg>path {
+      fill: var(--grey-e);
+    }
+  }
+
+  &.light-theme .status-data .toggler {
+    border-color: var(--light-grey) !important;
+    background-color: var(--light-grey) !important;
+    svg>path {
+      fill: var(--dark-primary);
+    }
+  }
+
   .status-data {
-    & .toggler {
-      border-color: var(--light-blue) !important;
-      background-color: initial !important;
-      svg>path {
-        fill: var(--grey-e);
-      }
-    }
-  }
-}
-
-.light-theme {
-  .status-data {
-    & .toggler {
-      border-color: var(--light-grey) !important;
-      background-color: var(--light-grey) !important;
-      svg>path {
-        fill: var(--dark-primary);
-      }
-    }
-  }
-}
-
-.status-data {
-  padding: 0 0 1rem;
-  position: absolute;
-  width: 100%;
-  overflow-y: hidden;
-  transition: 0.4s;
-  border-radius: 1rem 1rem 0 0;
-
-  & .toggler .btn__icon {
-    transform: rotate(180deg);
-    svg {
-      width: 65%;
-      height: 65%;
-    }
-  }
-
-  & .toggler {
-    position: absolute !important;
-    right: 1rem !important;
-    margin-top: 0 !important;
-    border-radius: 0 0 0.3rem 0.3rem !important;
-    padding: 0 0.5rem !important;
-    bottom: 10px !important;
-  }
-
-  &.historyFlag .toggler {
-    bottom: 7px !important;
-  }
-
-  &.historyFlag .toggler .btn__icon {
-    transform: rotate(0deg);
-  }
-
-  &__wrapper {
-    position: relative;
-    margin-top: 1rem;
-    min-height: 6rem;
+    padding: 0 0 1rem;
+    position: absolute;
     width: 100%;
-    z-index: 9;
+    overflow-y: hidden;
+    transition: 0.4s;
+    border-radius: 1rem 1rem 0 0;
+
+    & .toggler .btn__icon {
+      i {
+        height: 100%;
+        display: inline-block;
+      }
+      transform: rotate(180deg);
+      svg {
+        width: 65%;
+        height: 100%;
+      }
+    }
+
+    & .toggler {
+      position: absolute !important;
+      right: 1rem !important;
+      margin-top: 0 !important;
+      border-radius: 0 0 0.3rem 0.3rem !important;
+      padding: 0 0.5rem !important;
+      bottom: 10px !important;
+    }
+
+    &.historyFlag .toggler {
+      bottom: 7px !important;
+    }
+
+    &.historyFlag .toggler .btn__icon {
+      transform: rotate(0deg);
+    }
+
+    &__wrapper {
+      position: relative;
+      margin-top: 1rem;
+      min-height: 6rem;
+      width: 100%;
+      z-index: 9;
+    }
   }
 }
 </style>
