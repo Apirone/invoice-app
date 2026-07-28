@@ -4,14 +4,6 @@
  
 ![Apirone Invoice example](https://apirone.com/static/invoice.png)
 
-## To refresh Apirone branded icons
-
-Run in root project dir:
-
-```bash
-bash copy_icons.sh
-```
-
 ## Project setup
 
 ```bash
@@ -101,4 +93,4 @@ docker build -t invoice-app ./
 
 ### Run
 
-docker run -it -p 8080:8080 -d invoice-app
+docker run -it -p 80:80 -d invoice-app
