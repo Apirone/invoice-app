@@ -1,4 +1,4 @@
-FROM node:21 AS build
+FROM node:24 AS build
 COPY . /app
 WORKDIR /app
 RUN yarn && yarn build-embed
