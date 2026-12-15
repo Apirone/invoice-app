@@ -17,6 +17,7 @@ function getExplorerHref(currency, type, value, abbr = '') {
   }
 
   let explorer = 'blockchair.com'
+  let from = '&utm_source=apirone'
 
   const isTron = currency.includes('tron') || currency.includes('trc20')
   if (isTron) {
@@ -37,6 +38,16 @@ function getExplorerHref(currency, type, value, abbr = '') {
     explorer = (isTestnet ? 'testnet.' : '') + 'tonscan.org'
   }
 
+  const isSol = abbr.includes('sol')
+  if (isSol) {
+    explorer = 'explorer.solana.com'
+    const isTestnet = abbr.includes('tsol')
+    if (isTestnet) {
+      from += '&cluster=devnet'
+    }
+
+  }
+
   const isBnb = abbr.includes('bnb')
   if (isBnb) {
     const isTestnet = abbr.includes('tbnb')
@@ -54,7 +65,7 @@ function getExplorerHref(currency, type, value, abbr = '') {
     }
   }
 
-  if (isEth || isTon || isBnb || isBtc) {
+  if (isEth || isTon || isBnb || isBtc || isSol) {
     currency = ''
   }
   else {
@@ -64,15 +75,13 @@ function getExplorerHref(currency, type, value, abbr = '') {
       .replaceAll(')', '')
   }
 
-  if (type === 'transaction' && (isEth || isTon || isBnb || isBtc)) {
+  if (type === 'transaction' && (isEth || isTon || isBnb || isBtc || isSol)) {
     type = 'tx'
   }
 
   const pathParts = [currency, type, value].filter(Boolean).join('/')
 
-  const source = explorer == 'explorer.apirone.com' ? ''
-    : explorer == 'blockchair.com' ? '?from=apirone'
-    : '?utm_source=apirone'
+  const source = explorer == 'blockchair.com' ? '?from=apirone' : from
 
   return `https://${explorer}/${pathParts}${source}`
 }

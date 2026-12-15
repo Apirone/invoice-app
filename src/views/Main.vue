@@ -204,14 +204,14 @@ function setDocumentTitle() {
     return
   }
   const merchant = userData.value.merchant
-  document.title = `${t('title')} - ${merchant ? merchant + ' - ' : ''}${data.value.invoice}`
+  document.title = `${merchant ? merchant : t('title')} - ${data.value.invoice ? data.value.invoice : t('invoiceNotFound').toLowerCase()}`
 }
 
 /**
  * @returns {Promise<boolean>} repeat get update next time
  */
 async function getData() {
-  if (status.value.title !== 'Expired') {
+  if (status.value.title !== 'Expired' && status.value.title !== 'Warning') {
     await getInvoiceById(id.value)
       .then(responseData => {
         remainsToPay.value = false
@@ -230,8 +230,6 @@ async function getData() {
                 }
               })
             }
-            factor.value = parseFloat(currency['units-factor'])
-            const walletPrefix = `${currency.name.toLowerCase().replace(/[()]/g, '').split(' ').join('-')}:`
             const amountData = amount
               ? {
                 value: trimDecimalZeros(bigInt.multiply(amount, parseFloat(currency['units-factor']))),
@@ -242,7 +240,7 @@ async function getData() {
                 isNumber: false,
               }
             Object.assign(responseData, {
-              qr: `${walletPrefix}${responseData.address}${amountData.isNumber ? '?amount=' + amountData.value : ''}`,
+              qr: getQrData(currency, responseData.address),
               amount: `${amountData.value} ${amountData.isNumber ? responseData.currency.includes('@') ? responseData.currency.split('@')[0].toUpperCase() : responseData.currency.toUpperCase() : ''}`,
               amountData,
               currencyName: currency.name,
@@ -303,6 +301,22 @@ async function getData() {
   }
   setDocumentTitle()
   return false
+}
+
+function getQrData(currency, address) {
+  const BIP_21_COINS = ['btc', 'ltc', 'bch', 'doge']
+  if (!BIP_21_COINS.some(abbr => currency.abbr.includes(abbr)) || currency.abbr == 'tbch') {
+    return address
+  }
+  const name = currency.name.toLowerCase();
+  const toRemove = ['(', ')', 'testnet', ' ']
+
+  const escaped = toRemove.map(item => item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const regex = new RegExp(escaped.join('|'), 'g');
+
+  const scheme = name.replaceAll(regex, '');
+
+  return `${scheme}:${address.replace(/^bitcoincash:/i, '')}`
 }
 </script>
 

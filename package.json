@@ -1,29 +1,30 @@
 {
   "name": "invoice",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "private": true,
   "scripts": {
     "serve": "vite",
+    "mock": "vite --mode mock",
     "build": "vite build",
     "build-embed": "vite build --mode embed",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "@vue/compat": "^3.4.22",
-    "axios": "^1.6.8",
-    "core-js": "^3.36.1",
-    "decimal.js": "^10.5.0",
-    "primeicons": "^7.0.0",
-    "qrcode.vue": "^3.4.1",
-    "vue": "^3.4.22",
-    "vue-i18n": "^9.12.1"
+    "@vue/compat": "^3.5.47",
+    "axios": "^1.22.0",
+    "core-js": "^3.51.0",
+    "decimal.js": "^10.6.0",
+    "primeicons": "^8.1.0",
+    "qrcode.vue": "^3.11.1",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.27"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.4",
-    "@vue/compiler-sfc": "^3.4.23",
-    "sass": "^1.75.0",
-    "sass-loader": "^14.2.1",
-    "vite": "^5.2.9"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/compiler-sfc": "^3.5.47",
+    "sass": "^1.108.2",
+    "sass-loader": "^17.1.1",
+    "vite": "^8.4.1"
   },
   "eslintConfig": {
     "root": true,
