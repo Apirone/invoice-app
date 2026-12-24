@@ -17,7 +17,7 @@ function getExplorerHref(currency, type, value, abbr = '') {
   }
 
   let explorer = 'blockchair.com'
-  let from = '&utm_source=apirone'
+  let from = '?utm_source=apirone'
 
   const isTron = currency.includes('tron') || currency.includes('trc20')
   if (isTron) {

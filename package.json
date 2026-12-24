@@ -1,12 +1,12 @@
 {
   "name": "invoice",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "scripts": {
     "serve": "vite",
     "mock": "vite --mode mock",
     "build": "vite build",
-    "build-embed": "vite build --mode embed",
+    "build-embed": "VITE_PUBLIC_PATH= vite build",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {

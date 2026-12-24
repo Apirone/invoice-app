@@ -221,6 +221,7 @@ async function getData() {
 
         currencies.value.forEach(currency => {
           if (currency.abbr === responseData.currency) {
+            factor.value = parseFloat(currency['units-factor'])
             let { amount } = responseData
             if (amount && responseStatus === 'partpaid') {
               responseData?.history.forEach(historyItem => {
@@ -232,7 +233,7 @@ async function getData() {
             }
             const amountData = amount
               ? {
-                value: trimDecimalZeros(bigInt.multiply(amount, parseFloat(currency['units-factor']))),
+                value: trimDecimalZeros(bigInt.multiply(amount, factor.value)),
                 isNumber: true,
               }
               : {
