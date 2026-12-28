@@ -91,6 +91,7 @@
 import { ref, onMounted } from 'vue'
 
 import { useI18n } from 'vue-i18n'
+import { getAlias } from '@/utils/getAlias'
 const { t } = useI18n()
 
 import { getEnv } from '@/utils/env'
@@ -231,6 +232,7 @@ async function getData() {
                 }
               })
             }
+            const alias = getAlias(currency.abbr, currency.name)
             const amountData = amount
               ? {
                 value: trimDecimalZeros(bigInt.multiply(amount, factor.value)),
@@ -242,7 +244,7 @@ async function getData() {
               }
             Object.assign(responseData, {
               qr: getQrData(currency, responseData.address),
-              amount: `${amountData.value} ${amountData.isNumber ? responseData.currency.includes('@') ? responseData.currency.split('@')[0].toUpperCase() : responseData.currency.toUpperCase() : ''}`,
+              amount: `${amountData.value} ${amountData.isNumber ? alias.toUpperCase() : ''}`,
               amountData,
               currencyName: currency.name,
             })

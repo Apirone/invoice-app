@@ -2,30 +2,29 @@
  * @param {string} numStr 
  */
 export default function splitNumberParts(numStr) {
-  if (!numStr || numStr.trim() === "") {
-    return false
+  if (!numStr || numStr.trim() === '') {
+    return false;
   }
-  const parts = numStr.trim().split(/\s+/)
 
-  let currency = null
-  let numberPart = parts[0]
+  const trimmed = numStr.trim();
+  const match = trimmed.match(/^([-\d\s.,]+?)(?:\s+([^\d\s.,].*))?$/);
 
-  if (parts.length > 1) {
-    currency = parts[parts.length - 1]
-    numberPart = parts.slice(0, parts.length - 1).join(' ')
-  }
+  const numberPart = match ? match[1].trim() : trimmed;
+  const currency = match?.[2] ? match[2].trim() : null;
+
   if (!numberPart.includes('.')) {
     return {
       integer: numberPart,
       decimal: false,
       currency,
-    }
+    };
   }
-  const [integer, decimal] = numberPart.split('.', 2)
+
+  const [integer, decimal] = numberPart.split('.', 2);
 
   return {
     integer,
     decimal,
     currency,
-  }
+  };
 }
